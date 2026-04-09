@@ -1,0 +1,73 @@
+#deepseek-fab-container {
+  --fab-scale: 1; /* 这是控制缩放的灵魂变量 */
+  position: fixed;
+  bottom: 50px;
+  right: 50px;
+  /* 容器宽高随缩放比例变化 */
+  width: calc(56px * var(--fab-scale));
+  height: calc(56px * var(--fab-scale));
+  z-index: 2147483647;
+  cursor: pointer;
+  user-select: none;
+  opacity: 0.4;
+  transition: transform 0.2s, opacity 0.3s ease, left 0.3s ease-out, top 0.3s ease-out; 
+}
+
+#deepseek-fab-container:hover {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+#deepseek-fab-container.dragging {
+  opacity: 1;
+  transition: none; 
+}
+
+#deepseek-progress-ring {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.deepseek-ring-bg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 4;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.deepseek-ring-fg {
+  fill: none;
+  stroke-width: 4;
+  stroke-dasharray: 163.36;
+  stroke-dashoffset: 163.36;
+  transition: stroke-dashoffset 0.3s ease-out, stroke 0.3s ease;
+  stroke-linecap: round;
+}
+
+#deepseek-translate-fab {
+  position: absolute;
+  /* 内部按钮尺寸和定位随缩放比例变化 */
+  top: calc(4px * var(--fab-scale));
+  left: calc(4px * var(--fab-scale));
+  width: calc(48px * var(--fab-scale));
+  height: calc(48px * var(--fab-scale));
+  background-color: white;
+  color: #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: calc(18px * var(--fab-scale)); /* 字体也跟着放大缩小 */
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.state-idle .deepseek-ring-fg { stroke: #e8e8e8; stroke-dashoffset: 0; }
+.state-translating .deepseek-ring-fg { stroke: #faad14; }
+.state-paused .deepseek-ring-fg { stroke: #722ed1; }
+.state-finished .deepseek-ring-fg { stroke: #52c41a; }

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deepseek 翻译设置</title>
+  <style>
+    /* 苹果 iOS 风格色彩与系统变量 */
+    :root {
+      --bg-color: #F2F2F7;
+      --card-bg: #FFFFFF;
+      --text-main: #000000;
+      --text-muted: #8E8E93;
+      --accent: #007AFF;
+      --border: rgba(60, 60, 67, 0.18);
+    }
+
+    body {
+      width: 320px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h3 {
+      font-size: 17px;
+      font-weight: 600;
+      text-align: center;
+      margin: 8px 0 20px 0;
+      letter-spacing: -0.4px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
+      border-bottom: 0.5px solid var(--border);
+      position: relative; 
+    }
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row.vertical {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 12px;
+      padding: 14px 16px;
+    }
+    .row.vertical .header {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    label {
+      font-size: 15px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+
+    .value-text {
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    input[type="password"] {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-left: 16px;
+      font-family: inherit;
+      text-align: right;
+    }
+    input[type="password"]::placeholder {
+      color: #C7C7CC;
+    }
+
+    .custom-select {
+      position: relative;
+      flex: 1;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .selected-value {
+      font-size: 15px;
+      color: var(--text-muted);
+      padding-right: 18px;
+      position: relative;
+    }
+
+    .selected-value::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='%238E8E93' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+      transition: transform 0.3s ease;
+    }
+
+    .custom-select.active .selected-value::after {
+      transform: translateY(-50%) rotate(180deg);
+    }
+
+    .select-options {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: -10px;
+      width: 140px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      border: 0.5px solid rgba(0, 0, 0, 0.1);
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px) scale(0.95);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .custom-select.active .select-options {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .option {
+      padding: 12px 16px;
+      font-size: 15px;
+      color: var(--text-main);
+      text-align: left;
+      transition: background 0.2s;
+    }
+
+    .option:first-child { border-radius: 12px 12px 0 0; }
+    .option:last-child { border-radius: 0 0 12px 12px; }
+
+    .option:hover {
+      background: rgba(0, 122, 255, 0.1);
+      color: var(--accent);
+    }
+
+    input[type="range"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #E5E5EA;
+      border-radius: 2px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.2), 0 2px 5px rgba(0, 0, 0, 0.15);
+      cursor: grab;
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+    }
+
+    /* 全局主按钮样式 */
+    button {
+      width: 100%;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button:hover {
+      background-color: #0060d1;
+    }
+    button:active {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    #status {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 12px;
+      height: 16px;
+      color: #34C759;
+      font-weight: 500;
+    }
+
+    /* --- 新增：统计栏与重置按钮样式 --- */
+    .stats {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px; /* 文字和按钮的间距 */
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    button.reset-btn {
+      width: auto;
+      padding: 4px 8px;
+      background-color: transparent;
+      color: #FF3B30; /* 苹果危险操作红 */
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 6px;
+    }
+    button.reset-btn:hover {
+      background-color: rgba(255, 59, 48, 0.1);
+    }
+    button.reset-btn:active {
+      transform: scale(0.92);
+    }
+  </style>
+</head>
+<body>
+  <h3>翻译配置</h3>
+  
+  <div class="card">
+    <div class="row">
+      <label for="apiKey">API 密钥</label>
+      <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off">
+    </div>
+    
+    <div class="row">
+      <label>原语言</label>
+      <div class="custom-select" id="sourceLangContainer">
+        <span class="selected-value" id="sourceLangText">自动检测</span>
+        <div class="select-options" id="sourceLangOptions">
+          <div class="option" data-value="auto">自动检测</div>
+          <div class="option" data-value="en">English</div>
+          <div class="option" data-value="zh">中文</div>
+          <div class="option" data-value="ja">日本語</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <label>目标语言</label>
+      <div class="custom-select" id="targetLangContainer">
+        <span class="selected-value" id="targetLangText">中文</span>
+        <div class="select-options" id="targetLangOptions">
+          <div class="option" data-value="zh">中文</div>
+          <div class="option" data-value="en">English</div>
+          <div class="option" data-value="ja">日本語</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row vertical">
+      <div class="header">
+        <label for="fabSize">悬浮球尺寸</label>
+        <span class="value-text" id="fabSizeVal">100%</span>
+      </div>
+      <input type="range" id="fabSize" min="50" max="150" value="100" step="5">
+    </div>
+  </div>
+
+  <button type="button" id="saveBtn">保存设置</button>
+  <div id="status"></div>
+  
+  <div class="stats">
+    <span>总消耗 Tokens: <strong id="tokenCount">0</strong></span>
+    <button type="button" id="resetTokenBtn" class="reset-btn">清零</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "extensionName": {
+    "message": "Deepseek 网页翻译",
+    "description": "插件的名称"
+  },
+  "extensionDescription": {
+    "message": "使用个人 Deepseek API 的网页悬浮翻译插件，支持保持网页原格式与自定义配置",
+    "description": "插件的描述"
+  }
+}
